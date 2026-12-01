@@ -60,8 +60,8 @@
                         <a class="nav-link" href="#footer">Footer</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="">Login</a>
-                    </li>
+                        <a class="nav-link" href="login.php">Login</a>
+                    /li>
                     <!-- TOMBOL GANTI MODE TERANG / GELAP -->
                     <li class="nav-item ms-md-2 mt-2 mt-md-0">
                         <button id="tombolTema" type="button" class="btn btn-outline-danger w-100"
