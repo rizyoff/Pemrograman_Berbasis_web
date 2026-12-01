@@ -85,6 +85,9 @@
                     </p>
                     <a href="#article" class="btn btn-danger">Baca Jurnal</a>
                     <a href="#gallery" class="btn btn-outline-danger">Lihat Dokumentasi</a>
+                    <br>
+                    <span id="tanggal"></span>
+                    <span id="jam"></span>
                 </div>
 
                 <div class="col-12 col-md-6">
@@ -377,7 +380,7 @@
             terapkanTema(temaBaru);
         });
 
-        // ===== TOMBOL KEMBALI KE ATAS =====
+      
         const tombolKeAtas = document.getElementById('tombolKeAtas');
 
         window.addEventListener('scroll', () => {
@@ -386,6 +389,37 @@
 
         tombolKeAtas.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+    
+        const elemenTanggal = document.getElementById('tanggal');
+        const elemenJam = document.getElementById('jam');
+
+        function perbaruiWaktu() {
+            const sekarang = new Date();
+
+            
+            elemenTanggal.textContent = sekarang.toLocaleDateString('id-ID', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            
+            elemenJam.textContent = sekarang.toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).replace(/\./g, ':'); 
+        }
+
+        perbaruiWaktu();
+        setInterval(perbaruiWaktu, 1000);
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) perbaruiWaktu();
         });
     </script>
 
