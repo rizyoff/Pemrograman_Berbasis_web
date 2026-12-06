@@ -12,7 +12,7 @@
         echo "mati bos";
     }
     else{
-        echo "koneksi sukses";
+        // echo "koneksi sukses";
     }
 
 
