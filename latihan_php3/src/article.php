@@ -71,124 +71,37 @@ if (isset($_POST['simpan']) || isset($_POST['hapus'])) {
 ?>
 
 <div class="container px-0">
-    <div class="row">
-        <button type="button" class="btn btn-secondary mb-2" data-bs-toggle="modal" data-bs-target="#modalTambah">
-            <i class="bi bi-plus-lg"></i> Tambah Article
-        </button>
+    <div class="row mb-2">
+        <div class="col-md-6">
+            <!-- Button tambah data -->
+            <button type="button" class="btn btn-secondary mb-2" data-bs-toggle="modal" data-bs-target="#modalTambah">
+                <i class="bi bi-plus-lg"></i> Tambah Article
+            </button>
+        </div>
+        <div class="col-md-6">
+            <div class="input-group">
+                <input type="text" id="search" class="form-control" placeholder="Ketikkan minimal 3 karakter untuk pencarian..">
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+            </div>
+        </div>
+    </div>
 
+    <div class="row">
         <div class="table-responsive">
             <table class="table table-hover align-middle">
                 <thead class="table-dark">
                     <tr>
                         <th>No</th>
                         <th class="w-25">Judul</th>
-                        <th class="w-50">Isi</th>
+                        <th class="w-75">Isi</th>
                         <th class="w-25">Gambar</th>
                         <th class="w-25">Aksi</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <?php
-                    $sql = "SELECT * FROM article ORDER BY tanggal DESC";
-                    $hasil = $conn->query($sql);
-                    $no = 1;
-                    while ($row = $hasil->fetch_assoc()) {
-                        $rowId = (int) $row["id"];
-                    ?>
-                        <tr>
-                            <td><?= $no++ ?></td>
-                            <td>
-                                <strong><?= htmlspecialchars($row["judul"]) ?></strong>
-                                <br>pada : <?= htmlspecialchars($row["tanggal"]) ?>
-                                <br>oleh : <?= htmlspecialchars($row["username"] ?? '') ?>
-                            </td>
-                            <td><?= htmlspecialchars($row["isi"]) ?></td>
-                            <td>
-                                <?php
-                                $gambar = $row["gambar"] ?? '';
-                                if ($gambar !== '' && file_exists('img/' . $gambar)) {
-                                    echo '<img src="img/' . htmlspecialchars($gambar) . '" class="img-fluid" alt="Gambar Artikel">';
-                                }
-                                ?>
-                            </td>
-                            <td>
-                                <a href="#" title="edit" class="badge rounded-pill text-bg-success"
-                                    data-bs-toggle="modal" data-bs-target="#modalEdit<?= $rowId ?>">
-                                    <i class="bi bi-pencil"></i>
-                                </a>
-                                <a href="#" title="delete" class="badge rounded-pill text-bg-danger"
-                                    data-bs-toggle="modal" data-bs-target="#modalHapus<?= $rowId ?>">
-                                    <i class="bi bi-x-circle"></i>
-                                </a>
+                <tbody id="result">
 
-                                <!-- Awal Modal Edit -->
-                                <div class="modal fade" id="modalEdit<?= $rowId ?>" data-bs-backdrop="static"
-                                    data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
-                                    <div class="modal-dialog">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h1 class="modal-title fs-5">Edit Article</h1>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                            </div>
-                                            <form method="post" action="" enctype="multipart/form-data">
-                                                <div class="modal-body">
-                                                    <input type="hidden" name="id" value="<?= $rowId ?>">
-                                                    <div class="mb-3">
-                                                        <label class="form-label">Judul</label>
-                                                        <input type="text" class="form-control" name="judul"
-                                                            value="<?= htmlspecialchars($row["judul"]) ?>" required>
-                                                    </div>
-                                                    <div class="mb-3">
-                                                        <label class="form-label">Isi</label>
-                                                        <textarea class="form-control" name="isi" required><?= htmlspecialchars($row["isi"]) ?></textarea>
-                                                    </div>
-                                                    <div class="mb-3">
-                                                        <label class="form-label">Ganti Gambar</label>
-                                                        <input type="file" class="form-control" name="gambar">
-                                                    </div>
-                                                    <div class="mb-3">
-                                                        <label class="form-label">Gambar Lama</label>
-                                                        <?php if ($gambar !== '' && file_exists('img/' . $gambar)) { ?>
-                                                            <br><img src="img/<?= htmlspecialchars($gambar) ?>" class="img-fluid" alt="Gambar Artikel">
-                                                        <?php } ?>
-                                                        <input type="hidden" name="gambar_lama" value="<?= htmlspecialchars($gambar) ?>">
-                                                    </div>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                                    <input type="submit" value="Simpan" name="simpan" class="btn btn-primary">
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Awal Modal Hapus -->
-                                <div class="modal fade" id="modalHapus<?= $rowId ?>" data-bs-backdrop="static"
-                                    data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
-                                    <div class="modal-dialog">
-                                        <div class="modal-content">
-                                            <div class="modal-header">
-                                                <h1 class="modal-title fs-5">Konfirmasi Hapus Article</h1>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                            </div>
-                                            <form method="post" action="" enctype="multipart/form-data">
-                                                <div class="modal-body">
-                                                    Yakin akan menghapus artikel "<strong><?= htmlspecialchars($row["judul"]) ?></strong>"?
-                                                    <input type="hidden" name="id" value="<?= $rowId ?>">
-                                                    <input type="hidden" name="gambar" value="<?= htmlspecialchars($gambar) ?>">
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                                                    <input type="submit" value="Hapus" name="hapus" class="btn btn-danger">
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                    <?php } ?>
                 </tbody>
             </table>
         </div>
@@ -206,23 +119,49 @@ if (isset($_POST['simpan']) || isset($_POST['hapus'])) {
             <form method="post" action="" enctype="multipart/form-data">
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label class="form-label">Judul</label>
-                        <input type="text" class="form-control" name="judul" placeholder="Tuliskan Judul Artikel" required>
+                        <label for="judul" class="form-label">Judul</label>
+                        <input type="text" class="form-control" id="judul" name="judul" placeholder="Tuliskan Judul Artikel" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Isi</label>
-                        <textarea class="form-control" placeholder="Tuliskan Isi Artikel" name="isi" required></textarea>
+                        <label for="isi">Isi</label>
+                        <textarea class="form-control" id="isi" placeholder="Tuliskan Isi Artikel" name="isi" required></textarea>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Gambar</label>
-                        <input type="file" class="form-control" name="gambar">
+                        <label for="gambar" class="form-label">Gambar</label>
+                        <input type="file" class="form-control" id="gambar" name="gambar">
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <input type="submit" value="Simpan" name="simpan" class="btn btn-primary">
+                    <input type="submit" value="simpan" name="simpan" class="btn btn-primary">
                 </div>
             </form>
         </div>
     </div>
 </div>
+
+<script>
+    function loadData(keyword = '') {
+        $.ajax({
+            url: "article_search.php",
+            type: "POST",
+            data: {
+                keyword: keyword
+            },
+            success: function(data) {
+                $("#result").html(data);
+            }
+        });
+    }
+
+    // panggil fungsi pada saat awal load halaman article
+    loadData();
+
+    // event pencarian
+    $("#search").on("keyup", function() {
+        let keyword = $(this).val();
+        if (keyword.length >= 3 || keyword.length === 0) {
+            loadData(keyword);
+        }
+    });
+</script>
